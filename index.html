@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phạm Thị Thúy Hiền — Giảng viên, Học viện Công nghệ BCVT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0c1822;
+    --bg-soft: #122334;
+    --card: #16293b;
+    --line: #24405a;
+    --ink: #eef2f1;
+    --ink-dim: #aabccb;
+    --signal: #5fd9d4;
+    --signal-dim: #3a6f6c;
+    --amber: #e8a23d;
+    --display: 'Sora', sans-serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.7;
+    font-size:17px;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(95,217,212,0.10), transparent 45%),
+      radial-gradient(ellipse at 90% 110%, rgba(232,162,61,0.06), transparent 45%);
+    pointer-events:none; z-index:0;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(12,24,34,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; height:64px; max-width:920px;}
+  .nav-name{font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:0.02em; color:var(--ink);}
+  .nav-name span{color:var(--signal);}
+  nav ul{display:flex; gap:28px; list-style:none;}
+  nav a{color:var(--ink-dim); text-decoration:none; font-family:var(--display); font-size:0.85rem; font-weight:500; letter-spacing:0.04em; text-transform:uppercase; transition:color .2s;}
+  nav a:hover{color:var(--signal);}
+  @media (max-width:640px){ nav ul{gap:14px;} nav a{font-size:0.7rem;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:90px 0 60px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono); color:var(--signal); font-size:0.85rem;
+    letter-spacing:0.18em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--signal);}
+  .hero h1{
+    font-family:var(--display); font-weight:800; font-size:clamp(2.4rem, 6vw, 4rem);
+    line-height:1.08; letter-spacing:-0.01em; margin-bottom:14px;
+  }
+  .hero .role{
+    font-family:var(--display); font-weight:500; color:var(--ink-dim); font-size:1.15rem; margin-bottom:28px;
+  }
+  .hero .role strong{color:var(--ink); font-weight:600;}
+  .hero p.lede{max-width:620px; color:var(--ink-dim); font-size:1.05rem;}
+
+  /* Signature: oscilloscope / optical signal waveform */
+  .scope{
+    margin-top:48px;
+    border:1px solid var(--line);
+    background:var(--bg-soft);
+    border-radius:6px;
+    padding:18px 20px 14px;
+    position:relative;
+  }
+  .scope-label{
+    font-family:var(--mono); font-size:0.72rem; color:var(--ink-dim);
+    letter-spacing:0.12em; text-transform:uppercase; display:flex; justify-content:space-between; margin-bottom:8px;
+  }
+  .scope-label .dot{color:var(--amber);}
+  .scope svg{display:block; width:100%; height:90px;}
+  .wave-clean{stroke:var(--signal); stroke-width:2; fill:none;}
+  .wave-noisy{stroke:var(--amber); stroke-width:1.4; fill:none; opacity:0.55;}
+  .scope-grid line{stroke:var(--line); stroke-width:1;}
+
+  @keyframes drift{
+    0%{ stroke-dashoffset: 0; }
+    100%{ stroke-dashoffset: -240; }
+  }
+  .wave-clean, .wave-noisy{
+    stroke-dasharray: 4 0;
+    animation: drift 6s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wave-clean, .wave-noisy{ animation:none; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px;}
+  .section-num{font-family:var(--mono); color:var(--signal-dim); font-size:0.9rem;}
+  h2{font-family:var(--display); font-weight:700; font-size:1.7rem; letter-spacing:-0.01em;}
+
+  /* About / focus */
+  .focus-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:32px;}
+  .focus-card{
+    border:1px solid var(--line); border-radius:6px; padding:20px;
+    background:var(--card);
+  }
+  .focus-card .tag{font-family:var(--mono); font-size:0.72rem; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px; display:block;}
+  .focus-card h3{font-family:var(--display); font-size:1.05rem; font-weight:600; margin-bottom:8px;}
+  .focus-card p{color:var(--ink-dim); font-size:0.95rem;}
+  @media (max-width:760px){ .focus-grid{grid-template-columns:1fr;} }
+
+  /* Timeline */
+  .timeline{margin-top:8px;}
+  .t-row{
+    display:grid; grid-template-columns:120px 1fr; gap:20px;
+    padding:18px 0; border-top:1px solid var(--line);
+  }
+  .t-row:first-child{border-top:none;}
+  .t-year{font-family:var(--mono); color:var(--signal); font-size:0.95rem; padding-top:2px;}
+  .t-body h3{font-family:var(--display); font-weight:600; font-size:1.05rem; margin-bottom:4px;}
+  .t-body p{color:var(--ink-dim); font-size:0.95rem;}
+  @media (max-width:600px){ .t-row{grid-template-columns:1fr; gap:6px;} }
+
+  /* Teaching */
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .pill{
+    font-family:var(--mono); font-size:0.85rem; color:var(--ink);
+    border:1px solid var(--line); border-radius:999px; padding:7px 16px;
+    background:var(--card);
+  }
+  .pill.priority{border-color:var(--signal-dim); color:var(--signal);}
+
+  /* Publications */
+  .pub-filter{display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;}
+  .filter-btn{
+    font-family:var(--display); font-size:0.8rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    background:transparent; border:1px solid var(--line); color:var(--ink-dim);
+    padding:8px 16px; border-radius:4px; cursor:pointer; transition:all .15s;
+  }
+  .filter-btn:hover{color:var(--ink); border-color:var(--signal-dim);}
+  .filter-btn.active{background:var(--signal); color:var(--bg); border-color:var(--signal);}
+  .pub-list{display:flex; flex-direction:column; gap:2px;}
+  .pub{
+    display:grid; grid-template-columns:64px 1fr; gap:18px;
+    padding:16px 0; border-top:1px solid var(--line);
+  }
+  .pub:first-child{border-top:none;}
+  .pub-year{font-family:var(--mono); color:var(--ink-dim); font-size:0.9rem; padding-top:2px;}
+  .pub-title{font-size:1rem; margin-bottom:4px;}
+  .pub-venue{font-family:var(--mono); font-size:0.82rem; color:var(--signal-dim);}
+  @media (max-width:600px){ .pub{grid-template-columns:1fr; gap:4px;} }
+
+  /* Contact */
+  .contact-card{
+    border:1px solid var(--line); border-radius:6px; background:var(--card);
+    padding:36px; display:flex; flex-wrap:wrap; gap:28px; justify-content:space-between; align-items:center;
+    margin-top:24px;
+  }
+  .contact-info p{margin-bottom:6px; font-size:0.98rem;}
+  .contact-info .label{font-family:var(--mono); font-size:0.72rem; color:var(--ink-dim); letter-spacing:0.12em; text-transform:uppercase; display:block; margin-bottom:18px;}
+  .contact-link{color:var(--signal); text-decoration:none; border-bottom:1px solid var(--signal-dim); padding-bottom:1px;}
+  .contact-link:hover{color:var(--ink);}
+
+  footer{padding:30px 0; text-align:center;}
+  footer p{font-family:var(--mono); font-size:0.78rem; color:var(--ink-dim); letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Phạm Thị Thúy <span>Hiền</span></div>
+    <ul>
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#teaching">Giảng dạy</a></li>
+      <li><a href="#research">Nghiên cứu</a></li>
+      <li><a href="#publications">Công bố</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+      <li><a href="https://scholar.google.com/citations?user=8HpDLQ0AAAAJ&hl=en" target="_blank" rel="noopener" style="color:var(--signal);">Scholar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Bộ môn Vô tuyến · Khoa Viễn thông 1 · Mã chuyên ngành 2.02.05</div>
+    <h1>Phạm Thị Thúy Hiền</h1>
+    <p class="role">
+      <strong>Tiến sĩ, Giảng viên chính</strong>, Học viện Công nghệ Bưu chính Viễn thông —
+      Tiến sĩ Kỹ thuật Viễn thông (2017), chuyên ngành Viễn thông.
+    </p>
+    <p class="lede">
+      25 năm giảng dạy và nghiên cứu trong lĩnh vực thông tin vô tuyến và truyền thông
+      quang không dây. Hướng nghiên cứu hiện nay tập trung vào hệ thống truyền thông
+      quang qua không gian (FSO), phân phối khóa lượng tử (QKD) qua vệ tinh, truyền
+      thông ánh sáng nhìn thấy (VLC/LiFi) và mạng tích hợp vệ tinh – HAP – mặt đất
+      ứng dụng bề mặt phản xạ thông minh (RIS).
+    </p>
+
+    <div class="scope">
+      <div class="scope-label">
+        <span>SATELLITE FSO/QKD LINK — TURBULENCE MODEL</span>
+        <span class="dot">● LIVE</span>
+      </div>
+      <svg viewBox="0 0 600 90" preserveAspectRatio="none">
+        <g class="scope-grid">
+          <line x1="0" y1="22" x2="600" y2="22"/>
+          <line x1="0" y1="45" x2="600" y2="45"/>
+          <line x1="0" y1="68" x2="600" y2="68"/>
+        </g>
+        <path class="wave-noisy" d="M0,45 C20,30 40,60 60,40 C80,20 100,55 120,45 C140,35 160,65 180,42 C200,25 220,58 240,45 C260,32 280,62 300,44 C320,28 340,56 360,45 C380,33 400,60 420,43 C440,25 460,58 480,45 C500,30 520,62 540,44 C560,27 580,57 600,45"/>
+        <path class="wave-clean" d="M0,45 C50,15 100,75 150,45 C200,15 250,75 300,45 C350,15 400,75 450,45 C500,15 550,75 600,45"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Hướng nghiên cứu</h2>
+    </div>
+    <p style="color:var(--ink-dim); max-width:680px;">
+      Trọng tâm nghiên cứu hiện nay là thiết kế và phân tích hiệu năng các hệ thống
+      truyền thông quang không dây và phân phối khóa lượng tử trong mạng tích hợp
+      vệ tinh – HAP – mặt đất, hướng tới các giải pháp bảo mật lớp vật lý cho mạng
+      di động thế hệ mới (5G/6G).
+    </p>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="tag">Satellite QKD / FSO</span>
+        <h3>Phân phối khóa lượng tử qua vệ tinh</h3>
+        <p>Thiết kế và phân tích hệ thống CV-QKD/FSO vệ tinh dựa trên rối lượng tử, kỹ thuật truyền lại khóa và đánh giá ảnh hưởng của mây trong vùng nhiệt đới.</p>
+      </div>
+      <div class="focus-card">
+        <span class="tag">HAP &amp; RIS Networks</span>
+        <h3>Mạng tích hợp vệ tinh – HAP – mặt đất</h3>
+        <p>Chuyển tiếp hai chiều toàn quang qua HAP cho mạng backhaul FSO; mạng xe cộ tích hợp mặt đất – trên không hỗ trợ RIS trong kênh tổng hợp.</p>
+      </div>
+      <div class="focus-card">
+        <span class="tag">VLC / LiFi / UWOC</span>
+        <h3>Truyền thông ánh sáng &amp; quang dưới nước</h3>
+        <p>Mạng VLC đa người dùng dùng mã hóa mạng tương tự và OCDMA; truyền dữ liệu LiFi tốc độ cao; bảo mật lớp vật lý cho mạng quang dưới nước đa chặng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Học vấn &amp; quá trình công tác</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-row">
+        <div class="t-year">1999 — nay</div>
+        <div class="t-body">
+          <h3>Giảng viên / Giảng viên chính — Khoa Viễn thông 1</h3>
+          <p>Học viện Công nghệ Bưu chính Viễn thông. Giảng dạy và nghiên cứu thuộc Bộ môn Vô tuyến.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2017</div>
+        <div class="t-body">
+          <h3>Tiến sĩ Kỹ thuật Viễn thông</h3>
+          <p>Học viện Công nghệ Bưu chính Viễn thông.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2005</div>
+        <div class="t-body">
+          <h3>Thạc sĩ Điện tử – Viễn thông</h3>
+          <p>Học viện Công nghệ Bưu chính Viễn thông. Luận văn: "Mô phỏng kênh phadinh trong thông tin di động".</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">1999</div>
+        <div class="t-body">
+          <h3>Kỹ sư Điện tử – Viễn thông</h3>
+          <p>Đại học Giao thông Vận tải Hà Nội.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Giảng dạy</h2>
+    </div>
+    <p style="color:var(--ink-dim); max-width:680px; margin-bottom:8px;">
+      Các môn giảng dạy chính thuộc Bộ môn Vô tuyến, Khoa Viễn thông 1 (1999 – nay).
+      Sở trường giảng dạy được sắp xếp theo thứ tự ưu tiên dưới đây.
+    </p>
+    <div class="pill-row">
+      <span class="pill priority">① Truyền sóng anten</span>
+      <span class="pill priority">② Thông tin di động</span>
+      <span class="pill priority">③ Thông tin vệ tinh</span>
+      <span class="pill">Kỹ thuật siêu cao tần</span>
+      <span class="pill">Truyền dẫn vô tuyến số</span>
+      <span class="pill">Cơ sở kỹ thuật thông tin vô tuyến</span>
+      <span class="pill">Lý thuyết trải phổ &amp; đa truy nhập</span>
+      <span class="pill">Đa truy nhập vô tuyến</span>
+      <span class="pill">Chuyên đề thông tin vô tuyến</span>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Đề tài nghiên cứu khoa học</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-row">
+        <div class="t-year">2019–2022</div>
+        <div class="t-body">
+          <h3>Thiết kế và phân tích an ninh hệ thống QKD qua không gian tự do dựa trên vệ tinh cho mạng không dây và mạng xe cộ</h3>
+          <p>NAFOSTED — Nhiệm vụ cấp Nhà nước · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2016–2018</div>
+        <div class="t-body">
+          <h3>Thiết kế và phân tích hiệu năng mạng backhaul/fronthaul di động thế hệ tiếp theo</h3>
+          <p>NAFOSTED, mã số 102.02-2015.06 · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2014–2016</div>
+        <div class="t-body">
+          <h3>Phương pháp đánh giá và cải thiện hiệu năng hệ thống truyền thông quang không dây chuyển tiếp</h3>
+          <p>NAFOSTED, mã số 102.02-2013.02 · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2017–2020</div>
+        <div class="t-body">
+          <h3>Nghiên cứu phát triển công nghệ xử lý và truyền dẫn dữ liệu tốc độ cao ứng dụng kỹ thuật truyền thông quang vô tuyến cho hệ thống thông tin vệ tinh</h3>
+          <p>Chương trình KH&amp;CN độc lập cấp quốc gia về công nghệ vũ trụ (CNVT 16-20) · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2023</div>
+        <div class="t-body">
+          <h3>Nghiên cứu công nghệ truyền thông lượng tử đáp ứng yêu cầu an ninh cao trong mạng di động 6G</h3>
+          <p>Bộ Thông tin và Truyền thông, mã số ĐT.26/23 · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2022</div>
+        <div class="t-body">
+          <h3>Nghiên cứu về hệ thống truyền thông quang LaserCom trong truyền tin vệ tinh cỡ nhỏ</h3>
+          <p>Bộ Thông tin và Truyền thông, mã số ĐT.01/22 · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2020</div>
+        <div class="t-body">
+          <h3>Nghiên cứu về công nghệ truyền dữ liệu cự ly ngắn bằng ánh sáng (LiFi) và khả năng ứng dụng</h3>
+          <p>Bộ Thông tin và Truyền thông, mã số ĐT.05/20 · Đã nghiệm thu</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2018</div>
+        <div class="t-body">
+          <h3>Nghiên cứu, xây dựng mạng truyền thông quang tốc độ cao dựa trên HAP phục vụ khắc phục thảm họa thiên nhiên</h3>
+          <p>Bộ Thông tin và Truyền thông, mã số ĐT.005/18 · Đã nghiệm thu</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:48px;">
+      <span class="section-num"></span>
+      <h2 style="font-size:1.25rem;">Giải thưởng</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-row">
+        <div class="t-year">2019</div>
+        <div class="t-body">
+          <h3>Best Paper Award</h3>
+          <p>IEEE 19th International Symposium on Communications and Information Technologies (ISCIT 2019)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Công bố khoa học</h2>
+    </div>
+    <div class="pub-filter">
+      <button class="filter-btn active" data-filter="all">Tất cả</button>
+      <button class="filter-btn" data-filter="intl-journal">Tạp chí quốc tế</button>
+      <button class="filter-btn" data-filter="domestic-journal">Tạp chí trong nước</button>
+      <button class="filter-btn" data-filter="intl-conf">Hội nghị quốc tế</button>
+    </div>
+    <div class="pub-list" id="pubList">
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Enhancing Design and Performance Analysis of Satellite Entanglement-based CV-QKD/FSO Systems</div>
+          <div class="pub-venue">IEEE Access, vol. 11, pp. 112097–112107</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Availability of Free-Space Laser Communication Link with the Presence of Clouds in Tropical Regions</div>
+          <div class="pub-venue">EAI Endorsed Transactions on Industrial Networks and Intelligent Systems, vol. 10, no. 3</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Satellite continuous-variable quantum key distribution systems using code-division multiple access</div>
+          <div class="pub-venue">Optics Continuum, vol. 2, no. 2, pp. 289–302</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2021</div>
+        <div>
+          <div class="pub-title">High-altitude Platform-aided Two-way Relaying for FSO Access Networks using Optical CDMA</div>
+          <div class="pub-venue">Optical Engineering, vol. 60, no. 9, p. 096107</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2021</div>
+        <div>
+          <div class="pub-title">Comprehensive Performance Analysis of Satellite-to-Ground FSO/QKD Systems Using Key Retransmission</div>
+          <div class="pub-venue">Photonic Network Communications, vol. 42, pp. 27–39</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-title">Comprehensive Performance Analysis of Satellite-to-Ground FSO/QKD Systems Using Key Retransmission</div>
+          <div class="pub-venue">Optical Engineering, vol. 59, no. 12, p. 126102</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title">Analog Network Coding Aided Multiuser Visible Light Communication Networks Using Optical CDMA</div>
+          <div class="pub-venue">OSA Continuum, vol. 2, no. 9, pp. 2569–2580</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title">Performance Analysis of Hybrid Fiber/FSO Backhaul Downlink over WDM-PON Impaired by Four-Wave Mixing</div>
+          <div class="pub-venue">Journal of Optical Communications, vol. 41, no. 1</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-journal">
+        <div class="pub-year">2018</div>
+        <div>
+          <div class="pub-title">All-Optical Two-Way Relaying Free-Space Optical Communications for HAP-based Broadband Backhaul Networks</div>
+          <div class="pub-venue">Optics Communications, vol. 410, pp. 277–286 · Tạp chí ISI/Q1</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="domestic-journal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Outage Performance of RIS-Aided FSO-Based Ground-Air Integrated Vehicular Networks</div>
+          <div class="pub-venue">Journal of Science and Technology on Information and Communications, vol. 01, no. 04, pp. 25–32</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="domestic-journal">
+        <div class="pub-year">2023</div>
+        <div>
+          <div class="pub-title">Physical Layer Security for Multihop Underwater Wireless Optical Communications Using Optical CDMA</div>
+          <div class="pub-venue">Journal of Science and Technology on Information and Communications, vol. 01, no. 03, pp. 17–27</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="domestic-journal">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title">Performance of Underwater Wireless Optical IoT Networks Using CDMA</div>
+          <div class="pub-venue">Journal of Science and Technology on Information and Communications, vol. 01, no. 02, pp. 24–30</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="domestic-journal">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-title">Cải thiện hiệu năng hệ thống QKD với kỹ thuật truyền lại khóa</div>
+          <div class="pub-venue">Tạp chí Khoa học công nghệ thông tin và truyền thông, vol. 1, no. 2</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2024</div>
+        <div>
+          <div class="pub-title">Harvested Energy Evaluation of Free-Space Optics RIS-Assisted Ground-HAP-UAV System over Composite Channels</div>
+          <div class="pub-venue">IEEE Vehicular Technology Conference (VTC2024-Spring)</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2022</div>
+        <div>
+          <div class="pub-title">Performance Enhancement of Satellite-To-Ground FSO System Using Deep Learning-Based Detection</div>
+          <div class="pub-venue">IEEE/NAFOSTED NICS 2022, Ho Chi Minh, Vietnam</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2021</div>
+        <div>
+          <div class="pub-title">Satellite Quantum Key Distribution for Vehicular Visible Light Communication Networks</div>
+          <div class="pub-venue">IEEE 8th International Conference on Communications and Electronics (ICCE), Phu Quoc Island, Vietnam</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2020</div>
+        <div>
+          <div class="pub-title">Performance Enhancement of Satellite FSO/QKD Systems using HAP-based Relaying and ARQ</div>
+          <div class="pub-venue">IEEE ATC 2020, Nha Trang, Vietnam</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title">Quantum Key Distribution Solution over Visible Light Communication Networks</div>
+          <div class="pub-venue">4th International Conference on Photonics Solutions (ICPS2019), Chiang Mai, Thailand, p. 113310A</div>
+        </div>
+      </div>
+
+      <div class="pub" data-cat="intl-conf">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title">Satellite-based Free-Space Quantum Key Distribution Systems using QPSK Modulation and Heterodyne Detection Receiver</div>
+          <div class="pub-venue">IEEE 19th ISCIT 2019, Ho Chi Minh, Vietnam, pp. 265–270 · 🏆 Best Paper Award</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Liên hệ</h2>
+    </div>
+    <div class="contact-card">
+      <div class="contact-info">
+        <span class="label">Đơn vị công tác</span>
+        <p>Bộ môn Vô tuyến, Khoa Viễn thông 1</p>
+        <p>Học viện Công nghệ Bưu chính Viễn thông</p>
+        <p>122 Hoàng Quốc Việt, Nghĩa Tân, Cầu Giấy, Hà Nội</p>
+        <p style="margin-top:14px;">
+          Email: <a class="contact-link" href="mailto:hienptt@ptit.edu.vn">hienptt@ptit.edu.vn</a>
+        </p>
+      </div>
+      <div class="contact-info">
+        <span class="label">Điện thoại</span>
+        <p>Di động: 0914&nbsp;330&nbsp;826</p>
+        <p>CQ: 024&nbsp;3756&nbsp;2186</p>
+      </div>
+      <div class="contact-info">
+        <span class="label">Hồ sơ học thuật</span>
+        <p>
+          <a class="contact-link" href="https://scholar.google.com/citations?user=8HpDLQ0AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+  <p>© 2026 PHẠM THỊ THÚY HIỀN, TIẾN SĨ · GIẢNG VIÊN CHÍNH · HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG</p>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const pubs = document.querySelectorAll('.pub');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      pubs.forEach(p => {
+        p.style.display = (f === 'all' || p.dataset.cat === f) ? 'grid' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
